@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Usman Khan | AI Engineer</title>
+<meta name="description" content="AI engineer in Karachi building RAG systems, agents and machine learning products that check their own work.">
+<link rel="canonical" href="https://muhammadusmankhan.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Usman Khan | AI Engineer">
+<meta property="og:description" content="I build AI systems that check their own work.">
+<meta property="og:url" content="https://muhammadusmankhan.vercel.app/">
+<meta property="og:image" content="https://muhammadusmankhan.vercel.app/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2436e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="name" href="#top">Muhammad Usman Khan</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#data">Data</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>I build AI systems that check their own work.</h1>
+      <p class="intro">I’m Usman, an AI engineer in Karachi. I make research assistants, agents and machine learning products, with the checks that let people trust the output.</p>
+      <div class="actions">
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn ghost" href="https://github.com/MuhammadUsman-Khan">GitHub</a>
+      </div>
+    </div>
+    <div class="check">
+      <div class="tabs" role="tablist" aria-label="Simplified examples from three projects">
+        <button role="tab" id="tab-0" aria-controls="check-panel" aria-selected="true">Research</button>
+        <button role="tab" id="tab-1" aria-controls="check-panel" aria-selected="false">Allergies</button>
+        <button role="tab" id="tab-2" aria-controls="check-panel" aria-selected="false">Coding</button>
+      </div>
+      <div id="check-panel" role="tabpanel" aria-labelledby="tab-0">
+        <p class="lab">Simplified examples from ScholarFlow AI, SafeMeal Agent and the coding agent below.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+
+    <article class="case">
+      <a class="shot" href="https://scholarflow-ai-test.vercel.app"><img src="assets/img/scholarflow.webp" width="1576" height="908" alt="ScholarFlow AI with a paper open on the left and the assistant’s step-by-step checks on the right"></a>
+      <div>
+        <h3>ScholarFlow AI</h3>
+        <p>A research workspace that finds papers, reads them with you, and answers questions with citations you can click through to the page.</p>
+        <ul class="points">
+          <li>A six-step LangGraph pipeline grades sources before writing, then checks claims and citations after</li>
+          <li>One search across CORE, arXiv and Semantic Scholar</li>
+          <li>Accounts, team invitations and an admin console, backed by 413 automated tests</li>
+        </ul>
+        <p class="meta">FastAPI, LangGraph, ChromaDB, Supabase, Gemini, React, TypeScript</p>
+        <div class="links"><a href="https://scholarflow-ai-test.vercel.app">Open ScholarFlow AI</a></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <a class="shot" href="https://thermal-os.vercel.app"><img loading="lazy" src="assets/img/thermalos.webp" width="1440" height="900" alt="ThermalOS map of United States cities labelled with their temperatures"></a>
+      <div>
+        <h3>ThermalOS</h3>
+        <p>Street-level heat data turned into action. Three agents audit buildings, plan cooling ahead of the peak, and raise public health alerts. Built with a team for the FortyGuard Hackathon 2026.</p>
+        <ul class="points">
+          <li>The audit agent retrieves ASHRAE and IECC building standards</li>
+          <li>The cooling agent simulates moving chiller load to the early morning</li>
+          <li>The alert agent calculates heat stress and triggers n8n workflows</li>
+        </ul>
+        <p class="meta">FastAPI, ChromaDB, React, Leaflet, n8n</p>
+        <div class="links"><a href="https://thermal-os.vercel.app">Open ThermalOS</a><a href="https://github.com/MuhammadUsman-Khan/ThermalOS">ThermalOS code</a></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <a class="shot" href="https://digital-farmers.vercel.app"><img loading="lazy" src="assets/img/digital-farmers.webp" width="1440" height="900" alt="Digital Farmers overview with climate, crop rotation and soil summaries"></a>
+      <div>
+        <h3>Digital Farmers</h3>
+        <p>Helps farmers compare crop rotations using ten years of NASA climate data and USDA soil records. Created for the 2026 NASA Space Apps Challenge as an Iowa pilot.</p>
+        <ul class="points">
+          <li>Every score shows its method and its source</li>
+          <li>Missing answers hide the total instead of being guessed</li>
+          <li>Also an Android app, with a home-screen widget and field reminders</li>
+        </ul>
+        <p class="meta">React, TypeScript, Vite, Capacitor, NASA POWER</p>
+        <div class="links"><a href="https://digital-farmers.vercel.app">Open Digital Farmers</a></div>
+      </div>
+    </article>
+
+    <div class="pair">
+      <article class="panel">
+        <h3>Token-Efficient Coding Agent</h3>
+        <p>A coding agent with a command line tool, a VS Code extension and a pull request reviewer. It works to a budget, runs commands in a sandbox with no network, and asks before risky Git actions. Built in a team of three.</p>
+        <ul class="points">
+          <li>600 automated tests, with full coverage of the safety policy code</li>
+          <li>18 benchmark tasks taken from real open-source commits</li>
+        </ul>
+        <p class="meta">Python, FastAPI, TypeScript, Docker</p>
+        <div class="links"><a href="https://github.com/sharjeelmajeed/Token-Efficient-Coding-Agent">Coding agent code</a></div>
+      </article>
+      <article class="panel">
+        <h3>SafeMeal Agent</h3>
+        <p>Tells people receiving food-bank parcels which items are safe for their allergies, from a typed list or a photo of the label. Built with a teammate for a Google Developer Group hackathon.</p>
+        <ul class="points">
+          <li>Rules covering 60+ hidden allergen names re-check every AI answer</li>
+          <li>If a photo is unreadable, it asks instead of guessing</li>
+        </ul>
+        <p class="meta">Gemini, FastAPI, SQLite, React</p>
+        <div class="links"><a href="https://github.com/MuhammadUsman-Khan/SafeMeal-Agent">SafeMeal code</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="open-source">
+  <div class="wrap">
+    <h2>Open source</h2>
+    <p class="lede">Fixes I’ve sent to projects that many developers rely on.</p>
+    <ul class="rows">
+      <li><b>awesome-llm-apps</b><p><a href="https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1549">Moved seven apps off retired Gemini models</a></p><span class="state done">Merged</span></li>
+      <li><b>Django</b><p><a href="https://github.com/django/django/pull/22361">Clear error when a many-to-many field can’t be matched</a></p><span class="state">In review</span></li>
+      <li><b>pypdf</b><p><a href="https://github.com/py-pdf/pypdf/pull/4554">Accept encryption key lengths written in bits</a></p><span class="state">In review</span></li>
+      <li><b>SymPy</b><p><a href="https://github.com/sympy/sympy/pull/31524">Correct a wrong result in the nth-power residue test</a></p><span class="state">In review</span></li>
+      <li><b>SymPy</b><p><a href="https://github.com/sympy/sympy/pull/31523">Correct a two-digit result from the multiplicative digital root</a></p><span class="state">In review</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="data">
+  <div class="wrap">
+    <h2>Machine learning and data</h2>
+    <p class="lede">Before agents, I learned to clean data, compare models and report what the numbers really say.</p>
+    <div class="figs">
+      <a href="https://github.com/MuhammadUsman-Khan/Water-Quality-Index-Analysis-and-Classification"><strong>96.4%</strong><span class="what">Safe or unsafe water</span><span class="meta">Accuracy, best of five models on 20 chemical measurements</span></a>
+      <a href="https://github.com/MuhammadUsman-Khan/Water-Quality-Index-Analysis-and-Prediction"><strong>0.992</strong><span class="what">Water quality index</span><span class="meta">R², where linear regression beat five other models</span></a>
+      <a href="https://github.com/MuhammadUsman-Khan/Time-Series-Water-Quality-Forecasting"><strong>9.0%</strong><span class="what">River oxygen forecast</span><span class="meta">Average error (MAPE), using 21 years of data</span></a>
+      <a href="https://github.com/MuhammadUsman-Khan/Kaggle-Competition-Predicting-F1-PitStops"><strong>94.7%</strong><span class="what">Formula 1 pit stops</span><span class="meta">ROC-AUC, model ensemble for a Kaggle competition</span></a>
+    </div>
+    <h3 class="sub">Power BI dashboards</h3>
+    <div class="boards">
+      <a href="https://github.com/MuhammadUsman-Khan/Spotify-Insights-Dashboard"><img loading="lazy" src="assets/img/bi-spotify.webp" width="840" height="472" alt="">Spotify listening history</a>
+      <a href="https://github.com/MuhammadUsman-Khan/Superstore-Sales-Insights-Dashboard"><img loading="lazy" src="assets/img/bi-superstore.webp" width="840" height="472" alt="">Superstore retail sales</a>
+      <a href="https://github.com/MuhammadUsman-Khan/Pizza-Sales-Dashboard"><img loading="lazy" src="assets/img/bi-pizza.webp" width="840" height="472" alt="">Pizza restaurant orders</a>
+    </div>
+    <div class="links"><a href="https://github.com/MuhammadUsman-Khan?tab=repositories">All repositories on GitHub</a></div>
+  </div>
+</section>
+
+<section class="band soft" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>Experience</h2>
+      <div class="jobs">
+        <div><h3>AI Engineer, Research Intern</h3><p class="meta">Alphatron Technologies and MMSE Lab, NED University. February to May 2026</p><p>Three-month research internship in Karachi.</p></div>
+        <div><h3>Data Analyst Intern</h3><p class="meta">Elevvo Pathways. August to September 2025</p><p>Cleaned and explored real datasets, wrote SQL, and built Power BI dashboards.</p></div>
+        <div><h3>BS Artificial Intelligence</h3><p class="meta">Sindh Madressatul Islam University. 2024 to 2028</p></div>
+        <div><h3>Certificates</h3><p>Developing LLM Applications with LangChain, Supervised Learning with scikit-learn, Power BI Fundamentals and SQL Fundamentals (DataCamp). Introduction to TensorFlow (DeepLearning.AI). Machine Learning with Python (IBM).</p></div>
+      </div>
+    </div>
+    <div>
+      <h2>What I work with</h2>
+      <dl class="skills">
+        <div><dt>Agents and language models</dt><dd>LangGraph, LangChain, retrieval (RAG), ChromaDB, Gemini, Groq, MCP</dd></div>
+        <div><dt>Backend</dt><dd>Python, FastAPI, Django, Flask, PostgreSQL, Supabase, SQLite, Docker</dd></div>
+        <div><dt>Frontend</dt><dd>React, TypeScript, Tailwind CSS, Streamlit</dd></div>
+        <div><dt>Machine learning</dt><dd>scikit-learn, TensorFlow, Keras, OpenCV, pandas, NumPy</dd></div>
+        <div><dt>Analysis</dt><dd>SQL, Power BI, Excel, Matplotlib, Seaborn</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Have something to build?</h2>
+    <p>I’m open to internships, freelance projects and collaborations in AI engineering and machine learning.</p>
+    <a class="mail" href="mailto:m.usman.khan.stu@gmail.com">m.usman.khan.stu@gmail.com</a>
+    <div class="end">
+      <div><a href="https://github.com/MuhammadUsman-Khan">GitHub</a><a href="https://linkedin.com/in/muhammad-usman-khan00">LinkedIn</a></div>
+      <span>© <span id="year">2026</span> Muhammad Usman Khan</span>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
