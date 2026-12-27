@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #ffffff;
+  --color-ink: #111111;
+  --color-orange: #ff5500;
+  --color-slate: #2d3134;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Arial Black", sans-serif;
+}
+
+:root {
+  --header: 4.5rem;
+  --gutter: clamp(1rem, 3.4vw, 3.5rem);
+}
+
+html {
+  scroll-padding-top: var(--header);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* in the base layer so dark sections can override the color */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-ink);
+}
+
+/*
+  Hero lockup. Everything is sized in em from one font size, so the name,
+  the slate tile and the orange block always line up as a single rectangle.
+  cqw measures the hero itself, so a visible scrollbar can't clip the name.
+*/
+.lockup {
+  --gap: 0.09em;
+  display: grid;
+  /* first column is the width of KHAN, so the slate tile fills up to USMAN */
+  grid-template-columns: 2.85em max-content minmax(0, 1fr);
+  gap: var(--gap);
+  width: max-content;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(100cqw / var(--name-em));
+  line-height: 0.74;
+  letter-spacing: -0.045em;
+}
+
+.line {
+  overflow: clip;
+  /* room for the overshoot of round letters */
+  overflow-clip-margin: 0.03em;
+}
+
+.line > span {
+  display: block;
+  /* drop the blank space built into the left of the first letter */
+  margin-left: -0.058em;
+}
+
+@media (min-width: 1024px) {
+  /* end on the baseline of KHAN, not the bottom of its line box */
+  .lockup > :not(h1) {
+    margin-bottom: 0.036em;
+  }
+
+  .lockup {
+    font-size: min(
+      calc(100cqw / var(--name-em)),
+      calc((100svh - var(--header) - 4rem) / 2.4)
+    );
+  }
+}
+
+/* The hero stays put for most of a screen while its orange block grows. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .hero-track {
+    height: calc(190svh - var(--header));
+  }
+
+  .hero {
+    position: sticky;
+    top: var(--header);
+  }
+}
+
+/*
+  Pinned projects. Each panel sticks under the header while the next one
+  slides over it. Small or short screens simply stack.
+*/
+@media (min-width: 1024px) {
+  .stage {
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--header));
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  /* each row is one screen plus some extra scroll to read the panel */
+  .stages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, calc(140svh - var(--header)));
+  }
+
+  /* slots run to the end of the section, so a panel stays put while covered */
+  .slot {
+    grid-column: 1;
+    grid-row: var(--row) / -1;
+  }
+
+  .stage {
+    position: sticky;
+    top: var(--header);
+  }
+}
+
+/* Sliding row. Without motion it becomes a row you can scroll by hand. */
+.marquee {
+  overflow-x: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  padding-left: var(--gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee-copy,
+  .marquee-button {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    padding-left: 0;
+    animation: marquee var(--seconds) linear infinite;
+  }
+
+  .marquee-track[data-reverse] {
+    animation-direction: reverse;
+  }
+
+  .marquee-track:hover,
+  .marquee-track:focus-within,
+  .marquee-track[data-paused] {
+    animation-play-state: paused;
+  }
+
+  /* keyboard use: back to the start, so every card can be scrolled into view */
+  .marquee-track:has(:focus-visible) {
+    animation: none;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-100% / var(--copies)));
+    }
+  }
+
+  /* plays for a few seconds each time the call scrolls into view */
+  .playing .wave {
+    animation: wave 1.3s ease-in-out 8 alternate;
+  }
+
+  @keyframes wave {
+    to {
+      transform: scaleY(0.35);
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .line > span {
+    animation: line-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i) * 0.11s);
+  }
+
+  /* phones and tablets show the intro text right away; larger screens wipe it in */
+  @media (min-width: 1024px) {
+    .wipe {
+      animation: wipe 0.9s 0.5s cubic-bezier(0.7, 0, 0.2, 1) backwards;
+    }
+
+    .settle {
+      animation: settle 0.6s 1.05s ease-out backwards;
+    }
+  }
+
+  @keyframes line-up {
+    from {
+      transform: translateY(110%);
+    }
+  }
+
+  @keyframes wipe {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
