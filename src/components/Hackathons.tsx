@@ -1,6 +1,8 @@
 import type { StaticImageData } from "next/image";
 import alibaba from "@/assets/certificates/alibaba.jpg";
+import fdeLetter from "@/assets/certificates/fde-letter.jpg";
 import fortyguard from "@/assets/certificates/fortyguard.jpg";
+import globalAi from "@/assets/certificates/global-ai.jpg";
 import nasa from "@/assets/certificates/nasa.jpg";
 import { Certificate } from "./Certificate";
 
@@ -11,46 +13,46 @@ type Result = {
   text: string;
   project: string;
   certificate?: StaticImageData;
+  certificateKind?: string;
   links: { label: string; href: string }[];
 };
 
-// Each headline is a result that a certificate or leaderboard can back up.
-// Events without a confirmed result belong in `others` until there is one.
+// Strongest result first. Every headline is a confirmed result; events without
+// one belong in `others` until there is one.
 const results: Result[] = [
   {
     date: "14–15 November 2026",
     event: "NASA Space Apps Challenge",
     certificate: nasa,
-    result: "Galactic Problem Solver",
-    text: "Recognized for “outstanding participation and efforts to address challenges we face on Earth and in space”.",
+    result: "Local winner, Karachi",
+    text: "Our team won the Karachi event, part of NASA’s worldwide hackathon.",
     project: "Digital Farmers, a crop planning app built on NASA climate data",
     links: [{ label: "Open Digital Farmers", href: "https://digital-farmers.vercel.app" }],
   },
   {
-    date: "3 October 2026",
+    date: "24 October 2026",
     event: "Alibaba Cloud AI Hackathon Pakistan",
     certificate: alibaba,
-    result: "Karachi regional evaluation",
-    text: "Presented in the healthcare category at the Regional Technical Evaluation, held at NASTP Karachi.",
+    result: "National finalist",
+    text: "Qualified for the 300-team National Final in Islamabad, from more than 16,000 applications nationwide.",
     project: "Curewell, a prescription and lab report app, built with a teammate",
     links: [
       {
         label: "Verify certificate",
-        href: "https://aihackathon.cognix-pk.com/certificate/EEJR-W7AY-K7VR",
+        href: "https://aihackathon.cognix-pk.com/certificate/N1VD-8PVE-Q6B2",
       },
       { label: "Curewell code", href: "https://github.com/Hamzaisadev/Curewell" },
     ],
   },
   {
-    date: "18–30 August 2026",
-    event: "FortyGuard Hackathon",
-    certificate: fortyguard,
-    result: "Certificate of Demonstrated Excellence",
-    text: "Recognized for “creativity, technical excellence, and innovation”.",
-    project: "ThermalOS, three AI agents for city heat, built with a team",
+    date: "November 2026",
+    event: "Global AI Hackathon",
+    certificate: globalAi,
+    result: "Ranked 25th",
+    text: "Finished 25th in the Bifrost Track, at an event with 3,044 builders from more than 60 countries.",
+    project: "Token-Efficient Coding Agent, which works to a budget, built in a team of three",
     links: [
-      { label: "Open ThermalOS", href: "https://thermal-os.vercel.app" },
-      { label: "ThermalOS code", href: "https://github.com/MuhammadUsman-Khan/ThermalOS" },
+      { label: "Coding agent code", href: "https://github.com/sharjeelmajeed/Token-Efficient-Coding-Agent" },
     ],
   },
   {
@@ -66,6 +68,32 @@ const results: Result[] = [
       },
     ],
   },
+  {
+    date: "December 2026",
+    event: "Panaversity FDE Hackathon",
+    certificate: fdeLetter,
+    certificateKind: "grading letter",
+    result: "940 out of 1,000",
+    // The ranking is live until entries close on 17 January 2027.
+    text: "The AI Examination Board reviewed all 21 build steps. Ranked as high as 23rd in Pakistan.",
+    project: "Stockroom Inventory, an MCP server that keeps each company’s data separate",
+    links: [
+      { label: "See the ranking", href: "https://github.com/panaversity/learn-mcp/blob/main/RANKING.md" },
+      { label: "MCP server code", href: "https://github.com/MuhammadUsman-Khan/learn-mcp" },
+    ],
+  },
+  {
+    date: "18–30 August 2026",
+    event: "FortyGuard Hackathon",
+    certificate: fortyguard,
+    result: "Certificate of Demonstrated Excellence",
+    text: "Recognized for “creativity, technical excellence, and innovation”.",
+    project: "ThermalOS, three AI agents for city heat, built with a team",
+    links: [
+      { label: "Open ThermalOS", href: "https://thermal-os.vercel.app" },
+      { label: "ThermalOS code", href: "https://github.com/MuhammadUsman-Khan/ThermalOS" },
+    ],
+  },
 ];
 
 const others = [
@@ -73,11 +101,6 @@ const others = [
     name: "SafeMeal Agent",
     event: "Google Developer Group Hackathon, December 2026",
     href: "https://github.com/MuhammadUsman-Khan/SafeMeal-Agent",
-  },
-  {
-    name: "Token-Efficient Coding Agent",
-    event: "Global AI Hackathon, November 2026",
-    href: "https://github.com/sharjeelmajeed/Token-Efficient-Coding-Agent",
   },
 ];
 
@@ -96,7 +119,7 @@ export function Hackathons() {
             Hackathons and competitions
           </h2>
           <p className="mt-5 max-w-[26rem] text-[1.1875rem] leading-normal">
-            Six projects in eight months, each built against a deadline.
+            Seven events in eight months, including a win in Karachi and a national final in Islamabad.
           </p>
         </div>
       </div>
@@ -146,7 +169,7 @@ export function Hackathons() {
                 </div>
                 {r.certificate && (
                   <div className="xl:pt-5">
-                    <Certificate image={r.certificate} name={r.event} />
+                    <Certificate image={r.certificate} name={r.event} kind={r.certificateKind} />
                   </div>
                 )}
               </div>

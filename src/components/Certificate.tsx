@@ -3,9 +3,9 @@
 import { useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
 
-type Props = { image: StaticImageData; name: string; small?: boolean };
+type Props = { image: StaticImageData; name: string; kind?: string; small?: boolean };
 
-export function Certificate({ image, name, small }: Props) {
+export function Certificate({ image, name, kind = "certificate", small }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
@@ -13,7 +13,7 @@ export function Certificate({ image, name, small }: Props) {
       <button
         type="button"
         aria-haspopup="dialog"
-        aria-label={`Enlarge the ${name} certificate`}
+        aria-label={`Enlarge the ${name} ${kind}`}
         onClick={() => dialog.current?.showModal()}
         className={`group block cursor-zoom-in overflow-clip rounded-md border-2 border-paper/30 transition-colors hover:border-orange focus-visible:outline-paper ${
           small ? "w-28 shrink-0 sm:w-36 xl:w-44" : "w-full max-w-[22rem]"
@@ -31,7 +31,7 @@ export function Certificate({ image, name, small }: Props) {
 
       <dialog
         ref={dialog}
-        aria-label={`${name} certificate`}
+        aria-label={`${name} ${kind}`}
         // a click on the dialog itself, not its contents, is a click on the backdrop
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
         className="m-auto max-h-none max-w-none bg-transparent backdrop:bg-ink/85"
@@ -46,7 +46,7 @@ export function Certificate({ image, name, small }: Props) {
           </button>
           <Image
             src={image}
-            alt={`${name} certificate awarded to Muhammad Usman Khan`}
+            alt={`${name} ${kind}`}
             sizes="92vw"
             className="h-auto max-h-[calc(100dvh-7rem)] w-auto max-w-[92vw] rounded-md"
           />

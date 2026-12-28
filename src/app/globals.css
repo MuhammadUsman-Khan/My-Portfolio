@@ -145,8 +145,7 @@ body {
     overflow-x: auto;
   }
 
-  .marquee-copy,
-  .marquee-button {
+  .marquee-copy {
     display: none;
   }
 }
@@ -163,7 +162,7 @@ body {
 
   .marquee-track:hover,
   .marquee-track:focus-within,
-  .marquee-track[data-paused] {
+  .marquee-track:active {
     animation-play-state: paused;
   }
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import adventure from "@/assets/more/adventure-works.png";
 import book from "@/assets/more/ml-book-chatbot.png";
@@ -25,8 +24,7 @@ type Project = {
   text: string;
   tools?: string;
   image: StaticImageData;
-  repo?: string;
-  href?: string;
+  repo: string;
 };
 
 const ai: Project[] = [
@@ -45,7 +43,7 @@ const ai: Project[] = [
     repo: "Nexus-Quiz",
   },
   {
-    name: "Water Forecasting",
+    name: "Water Quality Forecasting",
     text: "Predicts river oxygen, about 9% average error",
     tools: "SARIMA, Holt-Winters, Pandas",
     image: forecast,
@@ -66,7 +64,7 @@ const ai: Project[] = [
     repo: "MNIST-Digit-Calculator",
   },
   {
-    name: "Water Quality",
+    name: "Water Quality Prediction",
     text: "Tells safe water from unsafe, 96.4% accurate",
     tools: "Scikit-learn, Flask",
     image: water,
@@ -77,7 +75,7 @@ const ai: Project[] = [
     text: "Quran, Hadith and prayer times in one app",
     tools: "Python, Streamlit",
     image: hidayah,
-    href: "https://hidayah-way.streamlit.app",
+    repo: "Hidayah-Way",
   },
   {
     name: "Reviewly AI",
@@ -156,7 +154,7 @@ function Cards({ projects, copy = false }: { projects: Project[]; copy?: boolean
       {projects.map((p) => (
         <li key={p.name} className="flex">
           <a
-            href={p.href ?? `https://github.com/MuhammadUsman-Khan/${p.repo}`}
+            href={`https://github.com/MuhammadUsman-Khan/${p.repo}`}
             tabIndex={copy ? -1 : undefined}
             className="group flex w-[17rem] flex-col overflow-clip rounded-md border border-slate bg-slate text-paper transition-colors hover:border-orange hover:bg-orange hover:text-ink focus-visible:-outline-offset-6 focus-visible:outline-orange sm:w-[23rem]"
           >
@@ -182,9 +180,9 @@ function Cards({ projects, copy = false }: { projects: Project[]; copy?: boolean
   );
 }
 
-type RowProps = { title: string; projects: Project[]; copies: number; paused: boolean; reverse?: boolean };
+type RowProps = { title: string; projects: Project[]; copies: number; reverse?: boolean };
 
-function Row({ title, projects, copies, paused, reverse }: RowProps) {
+function Row({ title, projects, copies, reverse }: RowProps) {
   return (
     <div>
       <h3 className="mb-4 px-(--gutter) font-display text-[1.375rem] leading-tight font-bold tracking-tight">
@@ -204,7 +202,6 @@ function Row({ title, projects, copies, paused, reverse }: RowProps) {
       >
         <div
           className="marquee-track"
-          data-paused={paused || undefined}
           data-reverse={reverse || undefined}
           style={{ "--copies": copies, "--seconds": `${projects.length * 9}s` } as React.CSSProperties}
         >
@@ -218,29 +215,18 @@ function Row({ title, projects, copies, paused, reverse }: RowProps) {
 }
 
 export function MoreProjects() {
-  const [paused, setPaused] = useState(false);
-
   return (
     <section aria-labelledby="more-title" className="overflow-clip py-20 lg:py-28">
-      <div className="mb-10 flex items-center justify-between gap-6 px-(--gutter) lg:mb-14">
-        <h2
-          id="more-title"
-          className="font-display text-[clamp(2rem,4.3vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.035em]"
-        >
-          More projects
-        </h2>
-        <button
-          type="button"
-          onClick={() => setPaused(!paused)}
-          className="marquee-button min-h-11 shrink-0 rounded-md border-2 border-ink px-4 font-medium transition-colors hover:bg-ink hover:text-paper"
-        >
-          {paused ? "Play" : "Pause"}
-        </button>
-      </div>
+      <h2
+        id="more-title"
+        className="mb-10 lg:mb-14 px-(--gutter) font-display text-[clamp(2rem,4.3vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.035em]"
+      >
+        More projects
+      </h2>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:gap-16">
         {/* a row needs enough copies to cover very wide screens while it loops */}
-        <Row title="AI and machine learning" projects={ai} copies={2} paused={paused} />
-        <Row title="Power BI dashboards" projects={dashboards} copies={2} paused={paused} reverse />
+        <Row title="AI and machine learning" projects={ai} copies={2} />
+        <Row title="Power BI dashboards" projects={dashboards} copies={2} reverse />
       </div>
     </section>
   );
