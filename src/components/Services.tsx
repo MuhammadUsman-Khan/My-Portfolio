@@ -32,6 +32,10 @@ export function Services() {
       <h2 className="font-display text-[clamp(2.5rem,5.6vw,6.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
         What I can build for you
       </h2>
+      <p className="mt-6 max-w-[56rem] font-display text-[clamp(1.375rem,2.5vw,2.5rem)] leading-[1.15] font-bold tracking-[-0.02em] text-balance lg:mt-9">
+        Tell me what slows your business down. I’ll automate it with AI, from a single task to your entire
+        workflow.
+      </p>
       <ul className="mt-12 border-b-2 border-ink lg:mt-20">
         {services.map((s) => (
           <li
