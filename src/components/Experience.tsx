@@ -1,3 +1,4 @@
+import alphatron1 from "@/assets/certificates/alphatron-batch-1.jpg";
 import alphatron2 from "@/assets/certificates/alphatron-batch-2.jpg";
 import anthropic from "@/assets/certificates/anthropic.jpg";
 import azure from "@/assets/certificates/azure.jpg";
@@ -21,6 +22,7 @@ const roles = [
   {
     when: "February to May 2026",
     title: "AI Engineer Intern",
+    certificate: alphatron1,
     place: "Alphatron Technologies, with the MMSE Lab at NED University",
     text: "Worked on AI-Powered Water Quality Management. Built prediction and forecasting models, a RAG chatbot and Django apps.",
   },
@@ -88,7 +90,7 @@ export function Experience() {
                   <Certificate
                     image={r.certificate}
                     name="Alphatron Technologies"
-                    kind="internship certificate, unofficial copy"
+                    kind={`internship certificate, ${r.when}`}
                     note={r.note}
                   />
                   {r.note && (
