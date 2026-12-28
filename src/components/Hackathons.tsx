@@ -25,7 +25,7 @@ const results: Result[] = [
     event: "NASA Space Apps Challenge",
     certificate: nasa,
     result: "Local winner, Karachi",
-    text: "Our team won the Karachi event, part of NASA’s worldwide hackathon.",
+    text: "Our team won the adaptive farming challenge at the Karachi event. The certificate says our “innovation, creativity and teamwork impressed our judges”.",
     project: "Digital Farmers, a crop planning app built on NASA climate data",
     links: [{ label: "Open Digital Farmers", href: "https://digital-farmers.vercel.app" }],
   },

@@ -4,6 +4,7 @@ import anthropic from "@/assets/certificates/anthropic.jpg";
 import azure from "@/assets/certificates/azure.jpg";
 import ibm from "@/assets/certificates/ibm-ml.jpg";
 import langchain from "@/assets/certificates/langchain.jpg";
+import navttc from "@/assets/certificates/navttc.jpg";
 import powerBi from "@/assets/certificates/power-bi.jpg";
 import sql from "@/assets/certificates/sql.jpg";
 import tensorflow from "@/assets/certificates/tensorflow.jpg";
@@ -46,6 +47,11 @@ const certificates = [
     code: "AI-900",
     image: azure,
     by: "Microsoft Certified, 2026. Score 894 out of 1,000",
+  },
+  {
+    name: "Artificial Intelligence (ML and Deep Learning)",
+    image: navttc,
+    by: "NAVTTC, Government of Pakistan, 2025. Grade A+",
   },
   { name: "AI Fluency: Framework & Foundations", image: anthropic, by: "Anthropic" },
   { name: "Developing LLM Applications with LangChain", image: langchain, by: "DataCamp, 2026" },
