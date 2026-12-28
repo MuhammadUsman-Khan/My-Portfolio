@@ -35,14 +35,18 @@ const contributions: Contribution[] = [
 export function OpenSource() {
   return (
     <section id="open-source" className="px-(--gutter) py-20 lg:py-32">
-      <h2 className="font-display text-[clamp(2.5rem,5.6vw,6.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
+      <h2
+        data-title
+        className="font-display text-[clamp(2.5rem,5.6vw,6.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em]"
+      >
         Open source
       </h2>
       <ul className="mt-10 border-b-2 border-ink lg:mt-16">
         {contributions.map((c) => (
           <li
             key={c.href}
-            className="grid gap-x-[clamp(2rem,4.5vw,5rem)] gap-y-8 border-t-2 border-ink py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-12"
+            data-row
+            className="grid gap-x-[clamp(2rem,4.5vw,5rem)] gap-y-8 rule py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-12"
           >
             <div>
               <p className="w-fit rounded-md bg-orange px-3 py-1.5 text-[0.9375rem] leading-none font-medium">
@@ -60,7 +64,10 @@ export function OpenSource() {
                   {c.facts.map((f) => (
                     <div key={f.label} className="flex flex-col-reverse justify-end">
                       <dt className="mt-2 text-[0.9375rem] leading-snug">{f.label}</dt>
-                      <dd className="font-display text-[clamp(2.5rem,5vw,5rem)] leading-none font-extrabold tracking-[-0.045em]">
+                      <dd
+                        data-count
+                        className="font-display text-[clamp(2.5rem,5vw,5rem)] leading-none font-extrabold tracking-[-0.045em]"
+                      >
                         {f.value}
                       </dd>
                     </div>

@@ -191,6 +191,7 @@ function Row({ title, projects, copies, reverse }: RowProps) {
       {/* Tabbing brings each card fully into view; the row resets once focus leaves. */}
       <div
         className="marquee"
+        data-slide
         onFocus={(e) => {
           if (e.target.matches(":focus-visible")) {
             e.target.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
@@ -219,6 +220,7 @@ export function MoreProjects() {
     <section aria-labelledby="more-title" className="overflow-clip py-20 lg:py-28">
       <h2
         id="more-title"
+        data-title
         className="mb-10 lg:mb-14 px-(--gutter) font-display text-[clamp(2rem,4.3vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.035em]"
       >
         More projects

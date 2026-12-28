@@ -23,18 +23,22 @@ export function Contact() {
           Let’s talk
         </span>
       </h2>
-      <p className="mt-8 max-w-[36rem] text-[1.1875rem] leading-normal lg:mt-12 lg:text-[1.375rem]">
+      <p
+        data-follow
+        className="mt-8 max-w-[36rem] text-[1.1875rem] leading-normal lg:mt-12 lg:text-[1.375rem]"
+      >
         Have a project or a role in mind? I’m open to freelance work, internships and jobs, including Forward
         Deployed Engineer (FDE) roles.
       </p>
 
       <a
+        data-follow
         href={`mailto:${email}`}
         className="mt-10 block w-fit max-w-full font-display text-[clamp(1.125rem,5.4vw,4.25rem)] leading-tight font-extrabold tracking-[-0.035em] underline decoration-2 underline-offset-[0.18em] hover:decoration-[0.1em] lg:decoration-4"
       >
         {email}
       </a>
-      <div className="mt-8 flex flex-wrap items-center gap-3">
+      <div data-follow className="mt-8 flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={copy}

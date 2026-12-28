@@ -73,7 +73,10 @@ const projects = [
 export function Work() {
   return (
     <section id="work">
-      <h2 className="bg-orange px-(--gutter) py-20 font-display text-[clamp(3rem,11.5vw,13rem)] leading-[0.86] font-extrabold tracking-[-0.045em] lg:py-28">
+      <h2
+        data-title
+        className="bg-orange px-(--gutter) py-20 font-display text-[clamp(3rem,11.5vw,13rem)] leading-[0.86] font-extrabold tracking-[-0.045em] lg:py-28"
+      >
         Selected work
       </h2>
 
@@ -85,7 +88,7 @@ export function Work() {
                 data-inner
                 className="grid w-full items-center gap-10 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[clamp(2rem,4.5vw,5rem)] lg:py-8"
               >
-                <div>
+                <div data-copy>
                   <p className="font-medium">{p.kind}</p>
                   <h3 className="mt-2 font-display text-[clamp(2.25rem,4.1vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
                     {p.name}

@@ -148,6 +148,28 @@ body {
     position: sticky;
     top: var(--header);
   }
+
+  /* moved by Motion.tsx while scrolling, so they get their own layers */
+  [data-inner],
+  [data-visual] {
+    will-change: transform;
+  }
+}
+
+/* A line above a row. Motion.tsx draws it in by moving --rule from 0 to 1. */
+.rule {
+  position: relative;
+}
+
+.rule::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--rule-size, 2px);
+  background: currentColor;
+  opacity: var(--rule-opacity, 1);
+  transform: scaleX(var(--rule, 1));
+  transform-origin: left;
 }
 
 /* Sliding row. Without motion it becomes a row you can scroll by hand. */

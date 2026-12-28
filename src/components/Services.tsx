@@ -29,7 +29,10 @@ const services = [
 export function Services() {
   return (
     <section id="services" className="px-(--gutter) py-20 lg:py-32">
-      <h2 className="font-display text-[clamp(2.5rem,5.6vw,6.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
+      <h2
+        data-title
+        className="font-display text-[clamp(2.5rem,5.6vw,6.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em]"
+      >
         What I can build for you
       </h2>
       <p className="mt-6 max-w-[56rem] font-display text-[clamp(1.375rem,2.5vw,2.5rem)] leading-[1.15] font-bold tracking-[-0.02em] text-balance lg:mt-9">
@@ -40,7 +43,8 @@ export function Services() {
         {services.map((s) => (
           <li
             key={s.name}
-            className="grid gap-x-[clamp(2rem,4.5vw,5rem)] gap-y-4 border-t-2 border-ink py-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:py-9"
+            data-row
+            className="grid gap-x-[clamp(2rem,4.5vw,5rem)] gap-y-4 rule py-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:py-9"
           >
             <h3 className="font-display text-[clamp(1.75rem,3.9vw,4.25rem)] leading-none font-extrabold tracking-[-0.035em] text-balance">
               {s.name}

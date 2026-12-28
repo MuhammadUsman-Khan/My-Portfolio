@@ -115,7 +115,10 @@ export function Hackathons() {
     >
       <div>
         <div className="lg:sticky lg:top-[calc(var(--header)+4rem)]">
-          <h2 className="font-display text-[clamp(2.25rem,4.4vw,5rem)] leading-[0.95] font-extrabold tracking-[-0.04em]">
+          <h2
+            data-title
+            className="font-display text-[clamp(2.25rem,4.4vw,5rem)] leading-[0.95] font-extrabold tracking-[-0.04em]"
+          >
             Hackathons and competitions
           </h2>
           <p className="mt-5 max-w-[26rem] text-[1.1875rem] leading-normal">
@@ -133,7 +136,7 @@ export function Hackathons() {
         />
         <ol data-list className="grid gap-14 lg:gap-20">
           {results.map((r) => (
-            <li key={r.event} className="relative pl-10 sm:pl-14">
+            <li key={r.event} data-entry className="relative pl-10 sm:pl-14">
               <span
                 aria-hidden
                 data-marker

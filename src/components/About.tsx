@@ -44,12 +44,15 @@ export function About() {
       </div>
 
       <div className="px-(--gutter) py-20 lg:py-32">
-        <h2 className="font-display text-[clamp(2rem,4.3vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.035em]">
+        <h2
+          data-title
+          className="font-display text-[clamp(2rem,4.3vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.035em]"
+        >
           Skills and tools
         </h2>
         <dl className="mt-10 grid gap-x-[clamp(2rem,4.5vw,5rem)] gap-y-9 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-y-14">
           {skills.map((s) => (
-            <div key={s.group} className="border-t-2 border-ink pt-4">
+            <div key={s.group} data-row className="rule pt-4">
               <dt className="font-display text-[1.375rem] leading-tight font-bold tracking-tight">
                 {s.group}
               </dt>

@@ -78,7 +78,10 @@ const certificates = [
 export function Experience() {
   return (
     <section id="experience" className="bg-slate px-(--gutter) py-20 text-paper lg:py-32">
-      <h2 className="font-display text-[clamp(2.5rem,5.6vw,6.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
+      <h2
+        data-title
+        className="font-display text-[clamp(2.5rem,5.6vw,6.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em]"
+      >
         Experience
       </h2>
 
@@ -86,7 +89,8 @@ export function Experience() {
         {roles.map((r) => (
           <li
             key={r.title}
-            className="grid gap-x-[clamp(2rem,4.5vw,5rem)] gap-y-3 border-t border-paper/30 py-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:py-11"
+            data-row
+            className="grid gap-x-[clamp(2rem,4.5vw,5rem)] gap-y-3 rule [--rule-opacity:0.3] [--rule-size:1px] py-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:py-11"
           >
             <p className="leading-snug font-medium lg:pt-2">{r.when}</p>
             <div>

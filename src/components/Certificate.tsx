@@ -12,6 +12,7 @@ export function Certificate({ image, name, kind = "certificate", note, small }: 
     <>
       <button
         type="button"
+        data-picture
         aria-haspopup="dialog"
         aria-label={`Enlarge the ${name} ${kind}`}
         onClick={() => dialog.current?.showModal()}
