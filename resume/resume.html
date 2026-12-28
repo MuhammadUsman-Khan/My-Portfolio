@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muhammad Usman Khan - Resume</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=block">
+<style>
+@page { size: A4; margin: 13mm 15mm 12mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 10pt/1.45 Inter, Arial, sans-serif; color: #111; }
+a { color: inherit; text-decoration: none; }
+/* no tight letter spacing: resume scanners would read the name as one word */
+h1 { font: 800 24pt/1 Archivo, Arial, sans-serif; }
+.role { font: 700 11.5pt/1.2 Archivo, Arial, sans-serif; margin-top: 5pt; }
+.contact { margin-top: 6pt; color: #2d3134; font-size: 9.4pt; }
+.contact span { white-space: nowrap; }
+.contact span:not(:last-child):not(.end)::after { content: "|"; color: #f50; margin: 0 6pt; }
+h2 { font: 800 12pt/1 Archivo, Arial, sans-serif; border-top: 2pt solid #f50; padding-top: 6pt; margin: 14pt 0 7pt; break-after: avoid; }
+h2.page { break-before: page; margin-top: 0; }
+.item { margin-bottom: 9pt; break-inside: avoid; }
+.top { display: flex; justify-content: space-between; gap: 12pt; }
+.top b { font-weight: 600; font-size: 10.6pt; }
+.top span:last-child { white-space: nowrap; color: #2d3134; }
+.sub { color: #2d3134; }
+ul { padding-left: 12pt; margin-top: 1.5pt; }
+li::marker { color: #f50; }
+.rows .top { margin-bottom: 5pt; break-inside: avoid; }
+.rows b { font-size: inherit; }
+.skills p { margin-bottom: 4pt; }
+.skills b { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Muhammad Usman Khan</h1>
+<p class="role">AI Engineer &amp; Data Scientist</p>
+<p class="contact"><span>Karachi, Pakistan</span><!--PHONE--><span><a href="mailto:m.usman.khan.stu@gmail.com">m.usman.khan.stu@gmail.com</a></span><span class="end"><a href="https://muhammadusmankhan.vercel.app">muhammadusmankhan.vercel.app</a></span><br><span><a href="https://linkedin.com/in/muhammad-usman-khan123">linkedin.com/in/muhammad-usman-khan123</a></span><span><a href="https://github.com/MuhammadUsman-Khan">github.com/MuhammadUsman-Khan</a></span></p>
+
+<h2>Summary</h2>
+<p>AI engineer and BS Artificial Intelligence student who builds agents, RAG systems and business automation. Led the project team in a research internship with NED University, won a challenge at NASA Space Apps Karachi, reached a national final chosen from 16,000+ applications, and co-authored a fix merged into Streamlit.</p>
+
+<h2>Experience</h2>
+<div class="item">
+<p class="top"><b>AI Engineer Intern, Team Lead</b><span>Jul 2026 – Oct 2026</span></p>
+<p class="sub">Alphatron Technologies, with the MMSE Lab at NED University, Karachi</p>
+<ul>
+<li>Led the project team building a LangGraph multi-agent system that takes software from first requirements to tested code.</li>
+<li>Worked on the Software Architect agent and connected all the agents into one system.</li>
+<li>Contributed to a research paper on a Digital Potentiostat Platform.</li>
+</ul>
+</div>
+<div class="item">
+<p class="top"><b>AI Engineer Intern</b><span>Feb 2026 – May 2026</span></p>
+<p class="sub">Alphatron Technologies, with the MMSE Lab at NED University, Karachi</p>
+<ul>
+<li>Built regression and forecasting models for the AI-Powered Water Quality Management research project.</li>
+<li>Built a RAG chatbot with LangChain and a vector database, and developed Django applications.</li>
+</ul>
+</div>
+<div class="item">
+<p class="top"><b>Data Analyst Intern</b><span>Aug 2025 – Sep 2025</span></p>
+<p class="sub">Elevvo Pathways</p>
+<ul>
+<li>Cleaned and analyzed real-world datasets with Python and SQL, using joins, window functions and CTEs.</li>
+<li>Built interactive Power BI dashboards that turned the data into clear business insights.</li>
+</ul>
+</div>
+
+<h2>Selected projects</h2>
+<div class="item">
+<p class="top"><b>Invoice Automation, client project</b><span>Python, Flask, MySQL, n8n, QuickBooks</span></p>
+<ul>
+<li>Handles about 450 or more invoices a month, from PDF to QuickBooks, with staff approval.</li>
+<li>AI reads each invoice, matches it to its purchase order and flags duplicates.</li>
+</ul>
+</div>
+<div class="item">
+<p class="top"><b>ScholarFlow AI, <a href="https://scholarflow-ai-test.vercel.app">scholarflow-ai-test.vercel.app</a></b><span>LangGraph, FastAPI, ChromaDB, React</span></p>
+<ul>
+<li>Research platform that finds papers, compares them side by side and links each answer to the exact page it came from.</li>
+<li>Six-step agent pipeline grades sources before writing, then checks claims and citations.</li>
+</ul>
+</div>
+<div class="item">
+<p class="top"><b>AI Voice Receptionist, demo for a dental clinic</b><span>Vapi, ElevenLabs, n8n, Twilio</span></p>
+<ul>
+<li>Answers calls in Urdu and English, checks Google Calendar and books appointments on its own.</li>
+</ul>
+</div>
+<div class="item">
+<p class="top"><b>Water Quality Prediction and Forecasting</b><span>Scikit-learn, SARIMA, Flask</span></p>
+<ul>
+<li>Classified safe and unsafe water with 96.4% accuracy, and predicted water quality with an R² of 0.992.</li>
+<li>Forecast river oxygen levels from 21 years of data with about 9% average error (MAPE).</li>
+</ul>
+</div>
+
+<h2 class="page">Hackathons and competitions</h2>
+<div class="rows">
+<p class="top"><span><b>Winner, adaptive farming challenge.</b> NASA Space Apps Challenge, Karachi</span><span>Nov 2026</span></p>
+<p class="top"><span><b>National finalist.</b> Alibaba Cloud AI Hackathon Pakistan, 300 final teams from 16,000+ applications</span><span>Oct 2026</span></p>
+<p class="top"><span><b>Ranked 25th, Bifrost Track.</b> Global AI Hackathon, 3,044 builders from 60+ countries</span><span>Nov 2026</span></p>
+<p class="top"><span><b>940 out of 1,000.</b> Panaversity FDE Hackathon, graded by the AI Examination Board</span><span>Dec 2026</span></p>
+<p class="top"><span><b>Top 10%.</b> Kaggle Playground Series, F1 pit stop prediction, 94.7% ROC-AUC</span><span>May 2026</span></p>
+<p class="top"><span><b>Certificate of Demonstrated Excellence.</b> FortyGuard Hackathon, with ThermalOS</span><span>Aug 2026</span></p>
+</div>
+
+<h2>Open source</h2>
+<div class="rows">
+<p class="top"><span><b>Streamlit.</b> Found why apps ignored some environment settings and proposed the fix. Credited as co-author (PR #18176)</span><span>Nov 2026</span></p>
+<p class="top"><span><b>awesome-llm-apps.</b> Moved seven apps off retired Gemini models and added 28 tests (PR #1549, merged)</span><span>Dec 2026</span></p>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+<p class="top"><b>BS Artificial Intelligence</b><span>Sep 2024 – Present</span></p>
+<p class="sub">Sindh Madressatul Islam University, Karachi. GPA 3.52 out of 4.0</p>
+</div>
+<div class="item">
+<p class="top"><b>Artificial Intelligence Course (Machine Learning, Deep Learning)</b><span>Sep 2025 – Dec 2025</span></p>
+<p class="sub">NAVTTC, Government of Pakistan. Grade A+</p>
+</div>
+<div class="item">
+<p class="top"><b>HSC, Pre-Engineering</b><span>2022 – 2024</span></p>
+<p class="sub">Government Degree College SRE Majeed, Karachi. 72.5%</p>
+</div>
+<div class="item">
+<p class="top"><b>Matriculation (SSC)</b><span>2020 – 2022</span></p>
+<p class="sub">JS Schooling System, Karachi. 92.0%</p>
+</div>
+
+<h2>Certifications</h2>
+<div class="rows">
+<p class="top"><span><b>Microsoft Certified: Azure AI Fundamentals (AI-900).</b> Score 894 out of 1,000</span><span>Mar 2026</span></p>
+<p class="top"><span><b>Developing LLM Applications with LangChain.</b> DataCamp</span><span>May 2026</span></p>
+<p class="top"><span><b>AI Fluency: Framework &amp; Foundations.</b> Anthropic</span><span></span></p>
+<p class="top"><span><b>Machine Learning with Python.</b> IBM. <b>Introduction to TensorFlow.</b> DeepLearning.AI</span><span>2025</span></p>
+<p class="top"><span><b>SQL Fundamentals</b> and <b>Power BI Fundamentals.</b> DataCamp tracks</span><span>2025</span></p>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+<p><b>Agents and language models:</b> LangChain, LangGraph, RAG, ChromaDB, prompting, Gemini, Groq, MCP</p>
+<p><b>Machine learning:</b> Scikit-learn, TensorFlow, Keras, XGBoost, LightGBM, CatBoost, OpenCV, NLP</p>
+<p><b>Automation and voice:</b> n8n, Vapi, ElevenLabs, Twilio</p>
+<p><b>Backend:</b> Python, FastAPI, Flask, Django, MySQL, PostgreSQL, Supabase, Firebase, Docker, Git</p>
+<p><b>Frontend:</b> React, Next.js, TypeScript, Tailwind CSS, Streamlit</p>
+<p><b>Data:</b> SQL, Power BI, Excel, Pandas, NumPy, Matplotlib, Seaborn</p>
+</div>
+</body>
+</html>

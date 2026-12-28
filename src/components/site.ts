@@ -1,10 +1,14 @@
 export const siteUrl = "https://muhammadusmankhan.vercel.app";
 
+// Built from resume/resume.html. This public copy leaves out the phone number.
+export const resume = "/Muhammad-Usman-Khan-Resume.pdf";
+
 export const navLinks = [
   { href: "#work", label: "Work" },
   { href: "#hackathons", label: "Hackathons" },
   { href: "#services", label: "Services" },
   { href: "#about", label: "About" },
+  { href: resume, label: "Resume" },
 ];
 
 export const email = "m.usman.khan.stu@gmail.com";

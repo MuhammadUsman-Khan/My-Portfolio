@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { email, profiles } from "./site";
+import { email, profiles, resume } from "./site";
 
 export function Contact() {
   const [status, setStatus] = useState("");
@@ -41,6 +41,12 @@ export function Contact() {
         >
           Copy email
         </button>
+        <a
+          href={resume}
+          className="flex min-h-12 items-center rounded-md border-2 border-ink px-5 font-medium transition-colors hover:bg-ink hover:text-paper"
+        >
+          View resume
+        </a>
         {profiles.map((p) => (
           <a
             key={p.href}
