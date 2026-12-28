@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
-  --color-paper: #ffffff;
-  --color-ink: #111111;
+  /* paper and ink swap in dark mode; black never changes */
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-black: #111111;
   --color-orange: #ff5500;
   --color-slate: #2d3134;
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -10,32 +14,49 @@
 }
 
 :root {
+  --paper: #ffffff;
+  --ink: #111111;
   --header: 4.5rem;
   --gutter: clamp(1rem, 3.4vw, 3.5rem);
 }
 
 html {
   scroll-padding-top: var(--header);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #111111;
+  --ink: #ffffff;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--paper);
+  color: var(--ink);
   font-size: 1.0625rem;
   line-height: 1.6;
 }
 
 /* in the base layer so dark sections can override the color */
 @layer base {
+  /* orange and slate look the same in both modes, so they keep the light values */
+  .bg-orange,
+  .bg-slate {
+    --paper: #ffffff;
+    --ink: #111111;
+    color: var(--ink);
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-ink);
+    outline: 3px solid var(--ink);
     outline-offset: 3px;
   }
 }
 
 ::selection {
   background: var(--color-orange);
-  color: var(--color-ink);
+  color: var(--color-black);
 }
 
 /*

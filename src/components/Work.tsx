@@ -39,7 +39,7 @@ const projects = [
     link: { href: "#contact", label: "Ask about a voice agent" },
     panel: "bg-paper text-ink",
     highlightStyle: "",
-    button: "bg-ink text-paper hover:bg-orange hover:text-ink",
+    button: "bg-ink text-paper hover:bg-orange hover:text-black",
     focus: "",
     visual: <ExampleCall />,
   },

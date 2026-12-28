@@ -69,7 +69,7 @@ export function OpenSource() {
               )}
               <a
                 href={c.href}
-                className="mt-8 inline-flex min-h-12 items-center rounded-md bg-ink px-5 font-medium text-paper transition-colors hover:bg-orange hover:text-ink"
+                className="mt-8 inline-flex min-h-12 items-center rounded-md bg-ink px-5 font-medium text-paper transition-colors hover:bg-orange hover:text-black"
               >
                 See the {c.project} pull request
               </a>

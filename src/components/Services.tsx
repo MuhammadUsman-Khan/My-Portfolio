@@ -57,7 +57,7 @@ export function Services() {
       </ul>
       <a
         href="#contact"
-        className="mt-10 inline-flex min-h-12 items-center rounded-md bg-ink px-5 font-medium text-paper transition-colors hover:bg-orange hover:text-ink"
+        className="mt-10 inline-flex min-h-12 items-center rounded-md bg-ink px-5 font-medium text-paper transition-colors hover:bg-orange hover:text-black"
       >
         Tell me about your project
       </a>

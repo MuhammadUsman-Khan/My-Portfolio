@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { navLinks } from "./site";
+import { ThemeToggle } from "./ThemeToggle";
 import { Wordmark } from "./Wordmark";
 
 export function Header() {
@@ -15,32 +16,36 @@ export function Header() {
           <Wordmark />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {navLinks.map((link) => (
+        <div className="flex items-center lg:gap-2">
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="flex min-h-11 items-center px-4 font-medium decoration-orange decoration-3 underline-offset-8 hover:underline"
+              >
+                {link.label}
+              </a>
+            ))}
             <a
-              key={link.href}
-              href={link.href}
-              className="flex min-h-11 items-center px-4 font-medium decoration-orange decoration-3 underline-offset-8 hover:underline"
+              href="#contact"
+              className="ml-3 flex min-h-11 items-center rounded-md bg-ink px-5 font-medium text-paper transition-colors hover:bg-orange hover:text-black"
             >
-              {link.label}
+              Contact
             </a>
-          ))}
-          <a
-            href="#contact"
-            className="ml-3 flex min-h-11 items-center rounded-md bg-ink px-5 font-medium text-paper transition-colors hover:bg-orange hover:text-ink"
-          >
-            Contact
-          </a>
-        </nav>
+          </nav>
 
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          onClick={() => menu.current?.showModal()}
-          className="flex min-h-11 items-center rounded-md bg-ink px-4 font-medium text-paper lg:hidden"
-        >
-          Menu
-        </button>
+          <ThemeToggle />
+
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => menu.current?.showModal()}
+            className="flex min-h-11 items-center rounded-md bg-ink px-4 font-medium text-paper max-[23rem]:px-3 lg:hidden"
+          >
+            Menu
+          </button>
+        </div>
       </div>
 
       <dialog
