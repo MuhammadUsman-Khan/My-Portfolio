@@ -2,6 +2,7 @@ import alphatron1 from "@/assets/certificates/alphatron-batch-1.jpg";
 import alphatron2 from "@/assets/certificates/alphatron-batch-2.jpg";
 import anthropic from "@/assets/certificates/anthropic.jpg";
 import azure from "@/assets/certificates/azure.jpg";
+import elevvo from "@/assets/certificates/elevvo.jpg";
 import ibm from "@/assets/certificates/ibm-ml.jpg";
 import langchain from "@/assets/certificates/langchain.jpg";
 import navttc from "@/assets/certificates/navttc.jpg";
@@ -30,6 +31,7 @@ const roles = [
   {
     when: "August to September 2025",
     title: "Data Analyst Intern",
+    certificate: elevvo,
     place: "Elevvo Pathways",
     text: "Cleaned real-world data, wrote advanced SQL and built Power BI dashboards.",
   },
@@ -95,7 +97,7 @@ export function Experience() {
                 <figure className="mt-6 max-w-[22rem]">
                   <Certificate
                     image={r.certificate}
-                    name="Alphatron Technologies"
+                    name={r.place.split(",")[0]}
                     kind={`internship certificate, ${r.when}`}
                     note={r.note}
                   />
