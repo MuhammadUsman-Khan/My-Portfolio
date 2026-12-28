@@ -9,6 +9,12 @@ import { Certificate } from "./Certificate";
 
 const roles = [
   {
+    when: "July to October 2026",
+    title: "AI Engineer Intern, Team Lead",
+    place: "Alphatron Technologies, with the MMSE Lab at NED University",
+    text: "Led the team building a multi-agent system that takes software from first requirements to tested code. Worked on the Software Architect agent and connected all the agents into one system. Also helped write a research paper on a Digital Potentiostat Platform.",
+  },
+  {
     when: "February to May 2026",
     title: "AI Engineer Intern",
     place: "Alphatron Technologies, with the MMSE Lab at NED University",
