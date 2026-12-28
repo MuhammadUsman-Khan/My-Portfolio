@@ -108,7 +108,8 @@ body {
   }
 }
 
-@media (min-width: 1024px) and (min-height: 700px) {
+/* the same sizes are listed in Motion.tsx */
+@media (min-width: 1024px) and (min-height: 780px), (min-width: 1280px) and (min-height: 700px) {
   /* each row is one screen plus some extra scroll to read the panel */
   .stages {
     display: grid;

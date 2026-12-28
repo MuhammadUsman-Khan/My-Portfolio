@@ -2,7 +2,7 @@ const services = [
   {
     name: "AI agents and automation",
     text: "Agents that handle multi-step tasks and ask before doing anything risky.",
-    example: "Invoice Automation System",
+    example: "Invoice Automation",
   },
   {
     name: "AI voice receptionists",

@@ -85,32 +85,35 @@ async function start() {
   });
 
   // Projects: each visual rises into place, and a covered panel eases back.
-  mm.add("(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)", () => {
-    const stages = all("[data-stage]");
-    stages.forEach((stage, i) => {
-      // Sticky panels move, so measure from their slots, which don't.
-      const during = (slot: HTMLElement) => ({
-        trigger: slot,
-        start: "top bottom",
-        end: "top top+=72",
-        scrub: 0.3,
-      });
-      gsap.from(stage.querySelector("[data-visual]"), {
-        yPercent: 35,
-        ease: "none",
-        scrollTrigger: during(stage.parentElement!),
-      });
-      const next = stages[i + 1]?.parentElement;
-      if (next) {
-        gsap.to(stage.querySelector("[data-inner]"), {
-          scale: 0.92,
-          yPercent: -6,
-          ease: "none",
-          scrollTrigger: during(next),
+  mm.add(
+    "(min-width: 1024px) and (min-height: 780px) and (prefers-reduced-motion: no-preference), (min-width: 1280px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)",
+    () => {
+      const stages = all("[data-stage]");
+      stages.forEach((stage, i) => {
+        // Sticky panels move, so measure from their slots, which don't.
+        const during = (slot: HTMLElement) => ({
+          trigger: slot,
+          start: "top bottom",
+          end: "top top+=72",
+          scrub: 0.3,
         });
-      }
-    });
-  });
+        gsap.from(stage.querySelector("[data-visual]"), {
+          yPercent: 35,
+          ease: "none",
+          scrollTrigger: during(stage.parentElement!),
+        });
+        const next = stages[i + 1]?.parentElement;
+        if (next) {
+          gsap.to(stage.querySelector("[data-inner]"), {
+            scale: 0.92,
+            yPercent: -6,
+            ease: "none",
+            scrollTrigger: during(next),
+          });
+        }
+      });
+    },
+  );
 
   return () => mm.revert();
 }

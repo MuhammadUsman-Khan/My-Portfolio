@@ -8,17 +8,15 @@ const imageSizes = "(min-width: 1024px) 58vw, 100vw";
 const projects = [
   {
     name: "ScholarFlow AI",
-    kind: "Live product",
-    summary:
-      "A research assistant that finds papers, reads them with you and links every answer to the page it came from.",
-    points: [
-      "Grades its sources before writing, then checks its claims and citations",
-      "Searches CORE, arXiv and Semantic Scholar at once",
-      "Has accounts, team invitations and 413 automated tests",
-    ],
-    tools: "LangGraph, FastAPI, ChromaDB, Supabase, Gemini, React",
+    kind: "AI research platform",
+    highlight: "Multi-paper analysis",
+    problem: "Comparing research papers by hand is slow, and AI tools often invent facts and citations.",
+    built:
+      "A workspace that finds papers, compares them side by side, points out research gaps and maps how they connect.",
+    result: "Answers that link to the exact page they came from, and comparison tables ready for LaTeX.",
     link: { href: "https://scholarflow-ai-test.vercel.app", label: "Open ScholarFlow AI" },
     panel: "bg-slate text-paper",
+    highlightStyle: "text-orange",
     button: "bg-orange text-ink hover:bg-paper",
     focus: "focus-visible:outline-paper",
     visual: (
@@ -32,32 +30,30 @@ const projects = [
   },
   {
     name: "AI Voice Receptionist",
-    kind: "Complete demo built for a dental clinic",
-    summary: "Answers the clinic’s calls and books appointments, in Urdu and English.",
-    points: [
-      "Checks free times in Google Calendar during the call",
-      "Saves each booking to Google Sheets",
-      "Answers common questions without staff picking up",
-    ],
-    tools: "Vapi, ElevenLabs, n8n, Twilio, Google Calendar",
+    kind: "Complete demo for a dental clinic",
+    highlight: "Books by phone, in Urdu and English",
+    problem: "A clinic loses bookings whenever nobody is free to pick up the phone.",
+    built:
+      "A voice agent that answers the call, checks the calendar, books the patient and handles common questions.",
+    result: "A caller can go from hello to a booked appointment without waiting for staff.",
     link: { href: "#contact", label: "Ask about a voice agent" },
     panel: "bg-paper text-ink",
+    highlightStyle: "",
     button: "bg-ink text-paper hover:bg-orange hover:text-ink",
     focus: "",
     visual: <ExampleCall />,
   },
   {
-    name: "Invoice Automation System",
+    name: "Invoice Automation",
     kind: "Client project",
-    summary: "Takes vendor invoices from PDF to QuickBooks, with people approving the steps that matter.",
-    points: [
-      "AI reads the vendor, dates, totals and line items",
-      "Matches items to purchase orders and flags duplicates",
-      "Five user roles, bulk posting and a full activity log",
-    ],
-    tools: "Python, Flask, MySQL, n8n, QuickBooks",
+    highlight: "From PDF to QuickBooks",
+    problem: "Typing in vendor invoices by hand takes time, and small mistakes cost money.",
+    built:
+      "AI reads each invoice, matches it to its purchase order and flags duplicates. Staff approve before anything is posted.",
+    result: "One place to check, approve and post every invoice, one at a time or in bulk.",
     link: { href: "#contact", label: "Ask about automation" },
     panel: "bg-orange text-ink",
+    highlightStyle: "",
     button: "bg-ink text-paper hover:bg-paper hover:text-ink",
     focus: "",
     visual: (
@@ -91,18 +87,26 @@ export function Work() {
               >
                 <div>
                   <p className="font-medium">{p.kind}</p>
-                  <h3 className="mt-2 font-display text-[clamp(2.25rem,4.3vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
+                  <h3 className="mt-2 font-display text-[clamp(2.25rem,4.1vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
                     {p.name}
                   </h3>
-                  <p className="mt-5 max-w-[34rem] text-[1.1875rem] leading-normal">{p.summary}</p>
-                  <ul className="mt-5 max-w-[34rem] divide-y divide-current/25 border-y border-current/25">
-                    {p.points.map((point) => (
-                      <li key={point} className="py-2.5 leading-snug">
-                        {point}
-                      </li>
+                  <p
+                    className={`mt-3 font-display text-[clamp(1.25rem,1.75vw,1.875rem)] leading-tight font-bold tracking-tight ${p.highlightStyle}`}
+                  >
+                    {p.highlight}
+                  </p>
+                  <dl className="mt-5 grid max-w-[38rem] gap-y-3.5 border-t border-current/25 pt-5 leading-normal sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+                    {[
+                      ["Problem", p.problem],
+                      ["What I built", p.built],
+                      ["Result", p.result],
+                    ].map(([label, text]) => (
+                      <div key={label} className="sm:contents">
+                        <dt className="font-bold">{label}</dt>
+                        <dd>{text}</dd>
+                      </div>
                     ))}
-                  </ul>
-                  <p className="mt-4 max-w-[34rem] text-[0.9375rem] leading-snug">{p.tools}</p>
+                  </dl>
                   <a
                     href={p.link.href}
                     className={`mt-6 inline-flex min-h-12 items-center rounded-md px-5 font-medium transition-colors ${p.button} ${p.focus}`}
