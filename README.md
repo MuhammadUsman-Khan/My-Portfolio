@@ -9,4 +9,4 @@ npm run dev
 
 Then open http://localhost:3000. Colors and fonts are set in `src/app/globals.css` and `src/app/layout.tsx`.
 
-The resume lives in `resume/resume.html`. After editing it, run `python resume/build.py public/Muhammad-Usman-Khan-Resume.pdf`.
+The resume is `public/Muhammad-Usman-Khan-Resume.pdf`, a copy without the phone number.

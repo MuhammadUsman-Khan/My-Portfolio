@@ -1,6 +1,6 @@
 export const siteUrl = "https://muhammadusmankhan.vercel.app";
 
-// Built from resume/resume.html. This public copy leaves out the phone number.
+// A public copy of the resume, without the phone number.
 export const resume = "/Muhammad-Usman-Khan-Resume.pdf";
 
 export const navLinks = [
