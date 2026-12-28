@@ -41,6 +41,13 @@ const roles = [
     place: "Sindh Madressatul Islam University, Karachi",
     text: "GPA 3.52 out of 4.0.",
   },
+  {
+    when: "September to December 2025",
+    title: "Artificial Intelligence Course",
+    certificate: navttc,
+    place: "NAVTTC, Government of Pakistan, at Memon Industrial & Technical Institute",
+    text: "Four months of machine learning, deep learning and communication, in the Prime Minister’s Youth Skills Development Program. Grade A+.",
+  },
 ];
 
 const certificates = [
@@ -49,11 +56,6 @@ const certificates = [
     code: "AI-900",
     image: azure,
     by: "Microsoft Certified, 2026. Score 894 out of 1,000",
-  },
-  {
-    name: "Artificial Intelligence (ML and Deep Learning)",
-    image: navttc,
-    by: "NAVTTC, Government of Pakistan, 2025. Grade A+",
   },
   { name: "AI Fluency: Framework & Foundations", image: anthropic, by: "Anthropic" },
   { name: "Developing LLM Applications with LangChain", image: langchain, by: "DataCamp, 2026" },
@@ -98,7 +100,7 @@ export function Experience() {
                   <Certificate
                     image={r.certificate}
                     name={r.place.split(",")[0]}
-                    kind={`internship certificate, ${r.when}`}
+                    kind={`certificate, ${r.when}`}
                     note={r.note}
                   />
                   {r.note && (
