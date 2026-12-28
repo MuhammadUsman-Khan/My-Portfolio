@@ -17,7 +17,7 @@ type Result = {
   links: { label: string; href: string }[];
 };
 
-// Strongest result first. Every headline is a confirmed result; events without
+// In the order chosen for the site. Every headline is a confirmed result; events without
 // one belong in `others` until there is one.
 const results: Result[] = [
   {
@@ -56,19 +56,6 @@ const results: Result[] = [
     ],
   },
   {
-    date: "May 2026",
-    event: "Kaggle Playground Series",
-    result: "Top 10%",
-    text: "Scored 94.7% ROC‑AUC by combining five models.",
-    project: "F1 Pit Stop Prediction, which tells whether a driver will pit on the next lap",
-    links: [
-      {
-        label: "F1 prediction code",
-        href: "https://github.com/MuhammadUsman-Khan/Kaggle-Competition-Predicting-F1-PitStops",
-      },
-    ],
-  },
-  {
     date: "December 2026",
     event: "Panaversity FDE Hackathon",
     certificate: fdeLetter,
@@ -80,6 +67,19 @@ const results: Result[] = [
     links: [
       { label: "See the ranking", href: "https://github.com/panaversity/learn-mcp/blob/main/RANKING.md" },
       { label: "MCP server code", href: "https://github.com/MuhammadUsman-Khan/learn-mcp" },
+    ],
+  },
+  {
+    date: "May 2026",
+    event: "Kaggle Playground Series",
+    result: "Top 10%",
+    text: "Scored 94.7% ROC‑AUC by combining five models.",
+    project: "F1 Pit Stop Prediction, which tells whether a driver will pit on the next lap",
+    links: [
+      {
+        label: "F1 prediction code",
+        href: "https://github.com/MuhammadUsman-Khan/Kaggle-Competition-Predicting-F1-PitStops",
+      },
     ],
   },
   {
