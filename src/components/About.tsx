@@ -37,6 +37,10 @@ export function About() {
             </span>
           ))}
         </p>
+        <p className="mt-8 max-w-[44rem] text-[1.1875rem] leading-normal lg:mt-12 lg:text-[1.375rem]">
+          I like working directly with the people who have the problem: understanding how they work, building
+          the solution, and staying until it runs.
+        </p>
       </div>
 
       <div className="px-(--gutter) py-20 lg:py-32">

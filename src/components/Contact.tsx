@@ -24,7 +24,8 @@ export function Contact() {
         </span>
       </h2>
       <p className="mt-8 max-w-[36rem] text-[1.1875rem] leading-normal lg:mt-12 lg:text-[1.375rem]">
-        Have a project or a role in mind? I’m open to freelance work, internships and jobs.
+        Have a project or a role in mind? I’m open to freelance work, internships and jobs, including Forward
+        Deployed Engineer (FDE) roles.
       </p>
 
       <a

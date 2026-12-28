@@ -49,7 +49,7 @@ const projects = [
     highlight: "450+ invoices a month, from PDF to QuickBooks",
     problem: "Typing in vendor invoices by hand takes time, and small mistakes cost money.",
     built:
-      "AI reads each invoice, matches it to its purchase order and flags duplicates. Staff approve before anything is posted.",
+      "AI reads each invoice, matches it to its purchase order and flags duplicates. Staff approve before anything is posted. I worked directly with the client’s team.",
     result: "Handles about 450 or more invoices a month, all checked, approved and posted from one place.",
     link: { href: "#contact", label: "Ask about automation" },
     panel: "bg-orange text-ink",
