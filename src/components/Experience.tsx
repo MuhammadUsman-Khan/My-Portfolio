@@ -1,3 +1,4 @@
+import alphatron2 from "@/assets/certificates/alphatron-batch-2.jpg";
 import anthropic from "@/assets/certificates/anthropic.jpg";
 import azure from "@/assets/certificates/azure.jpg";
 import ibm from "@/assets/certificates/ibm-ml.jpg";
@@ -11,6 +12,9 @@ const roles = [
   {
     when: "July to October 2026",
     title: "AI Engineer Intern, Team Lead",
+    // Unsigned copy. Replace the image and delete the note once the signed one arrives.
+    certificate: alphatron2,
+    note: "Unofficial copy. Signed version to follow.",
     place: "Alphatron Technologies, with the MMSE Lab at NED University",
     text: "Led the team building a multi-agent system that takes software from first requirements to tested code. Worked on the Software Architect agent and connected all the agents into one system. Also helped write a research paper on a Digital Potentiostat Platform.",
   },
@@ -35,7 +39,12 @@ const roles = [
 ];
 
 const certificates = [
-  { name: "Azure AI Fundamentals", image: azure, by: "Microsoft Certified, 2026" },
+  {
+    name: "Azure AI Fundamentals",
+    code: "AI-900",
+    image: azure,
+    by: "Microsoft Certified, 2026. Score 894 out of 1,000",
+  },
   { name: "AI Fluency: Framework & Foundations", image: anthropic, by: "Anthropic" },
   { name: "Developing LLM Applications with LangChain", image: langchain, by: "DataCamp, 2026" },
   {
@@ -74,6 +83,19 @@ export function Experience() {
               </h3>
               <p className="mt-3 text-[1.1875rem] leading-snug font-medium">{r.place}</p>
               <p className="mt-3 max-w-[42rem] leading-relaxed">{r.text}</p>
+              {r.certificate && (
+                <figure className="mt-6 max-w-[22rem]">
+                  <Certificate
+                    image={r.certificate}
+                    name="Alphatron Technologies"
+                    kind="internship certificate, unofficial copy"
+                    note={r.note}
+                  />
+                  {r.note && (
+                    <figcaption className="mt-2.5 text-[0.9375rem] leading-snug">{r.note}</figcaption>
+                  )}
+                </figure>
+              )}
             </div>
           </li>
         ))}
@@ -97,7 +119,15 @@ export function Experience() {
                       {c.name}
                     </a>
                   ) : (
-                    c.name
+                    <>
+                      {c.name}
+                      {c.code && (
+                        <>
+                          {" "}
+                          <span className="whitespace-nowrap">({c.code})</span>
+                        </>
+                      )}
+                    </>
                   )}
                 </p>
                 <p className="mt-0.5 text-[0.9375rem] leading-snug">{c.by}</p>

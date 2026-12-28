@@ -3,9 +3,9 @@
 import { useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
 
-type Props = { image: StaticImageData; name: string; kind?: string; small?: boolean };
+type Props = { image: StaticImageData; name: string; kind?: string; note?: string; small?: boolean };
 
-export function Certificate({ image, name, kind = "certificate", small }: Props) {
+export function Certificate({ image, name, kind = "certificate", note, small }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
@@ -36,14 +36,17 @@ export function Certificate({ image, name, kind = "certificate", small }: Props)
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
         className="m-auto max-h-none max-w-none bg-transparent backdrop:bg-ink/85"
       >
-        <div className="flex flex-col items-end gap-3">
-          <button
-            type="button"
-            onClick={() => dialog.current?.close()}
-            className="min-h-11 rounded-md bg-paper px-4 font-medium text-ink hover:bg-orange focus-visible:outline-orange"
-          >
-            Close
-          </button>
+        <div className="flex max-w-[92vw] flex-col items-end gap-3">
+          <div className="flex w-full items-center justify-between gap-4">
+            <p className="w-0 grow font-medium text-paper">{note}</p>
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              className="min-h-11 rounded-md bg-paper px-4 font-medium text-ink hover:bg-orange focus-visible:outline-orange"
+            >
+              Close
+            </button>
+          </div>
           <Image
             src={image}
             alt={`${name} ${kind}`}
