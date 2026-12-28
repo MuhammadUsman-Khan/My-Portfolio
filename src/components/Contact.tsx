@@ -45,8 +45,11 @@ export function Contact() {
           <a
             key={p.href}
             href={p.href}
-            className="flex min-h-12 items-center rounded-md border-2 border-ink px-5 font-medium transition-colors hover:bg-ink hover:text-paper"
+            className="flex min-h-12 items-center gap-2.5 rounded-md border-2 border-ink px-5 font-medium transition-colors hover:bg-ink hover:text-paper"
           >
+            <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current">
+              <path d={p.icon} />
+            </svg>
             {p.label}
           </a>
         ))}
