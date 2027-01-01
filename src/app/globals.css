@@ -172,9 +172,40 @@ body {
   transform-origin: left;
 }
 
+/* Frosted glass buttons. Light enough that a black arrow reads over any picture. */
+.glass {
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.52);
+  backdrop-filter: blur(10px) saturate(1.7) brightness(1.15);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.9),
+    inset 0 -6px 10px rgb(255 255 255 / 0.18),
+    0 4px 16px rgb(0 0 0 / 0.3);
+  transition: background-color 0.2s;
+}
+
+.glass:hover {
+  background: rgb(255 85 0 / 0.82);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #ffffff;
+    backdrop-filter: none;
+  }
+}
+
 /* Sliding row. Without motion it becomes a row you can scroll by hand. */
 .marquee {
   overflow-x: hidden;
+  /* cards fade out in the page margins */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--gutter),
+    #000 calc(100% - var(--gutter)),
+    transparent
+  );
 }
 
 .marquee-track {
@@ -194,6 +225,11 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* sideways finger drags go to the row, the rest to the page */
+  .marquee {
+    touch-action: pan-y pinch-zoom;
+  }
+
   .marquee-track {
     padding-left: 0;
     animation: marquee var(--seconds) linear infinite;
@@ -203,10 +239,16 @@ body {
     animation-direction: reverse;
   }
 
-  .marquee-track:hover,
-  .marquee-track:focus-within,
-  .marquee-track:active {
+  .marquee-track:active,
+  .marquee-track[data-held] {
     animation-play-state: paused;
+  }
+
+  /* only with a mouse: a touch screen would stay "hovered" after a tap */
+  @media (hover: hover) {
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
   }
 
   /* keyboard use: back to the start, so every card can be scrolled into view */

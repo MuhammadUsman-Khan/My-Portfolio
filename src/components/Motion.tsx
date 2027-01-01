@@ -84,8 +84,10 @@ async function start() {
     below("[data-slide]").forEach((row) => {
       gsap.from(row, {
         xPercent: 18,
-        ease: "power2.out",
-        scrollTrigger: { trigger: row, start: "top bottom", end: "top 40%", scrub: 1 },
+        duration: 1.3,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: { trigger: row, start: "top 95%", once: true },
       });
     });
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useEffect, useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
 import adventure from "@/assets/more/adventure-works.png";
 import book from "@/assets/more/ml-book-chatbot.png";
@@ -182,33 +183,215 @@ function Cards({ projects, copy = false }: { projects: Project[]; copy?: boolean
 
 type RowProps = { title: string; projects: Project[]; copies: number; reverse?: boolean };
 
+// Reads where a sliding row is, and lets it be moved. x is how far it has slid to the left.
+function rowPosition(track: HTMLElement, count: number, reverse?: boolean) {
+  const card = track.querySelector("li")!;
+  const pitch = card.offsetWidth + parseFloat(getComputedStyle(card.parentElement!).columnGap);
+  const loop = pitch * count;
+  const animation = track.getAnimations()[0];
+  // With reduced motion, or while tabbing through the cards, nothing slides by itself.
+  if (!animation) return { pitch, loop, x: 0, setX: null };
+
+  const duration = Number(animation.effect!.getTiming().duration);
+  const progress = (Number(animation.currentTime) % duration) / duration;
+  return {
+    pitch,
+    loop,
+    x: loop * (reverse ? 1 - progress : progress),
+    setX(x: number) {
+      const part = (((x / loop) % 1) + 1) % 1;
+      animation.currentTime = duration * (reverse ? 1 - part : part);
+    },
+  };
+}
+
 function Row({ title, projects, copies, reverse }: RowProps) {
+  const track = useRef<HTMLDivElement>(null);
+  // where the last press is heading, so quick presses add up
+  const slide = useRef({ target: 0, frame: 0, resume: 0 });
+  const count = projects.length;
+
+  // Stops the row, and any slide still running, then lets it move on by itself.
+  const hold = useCallback((wait: number) => {
+    const el = track.current!;
+    const state = slide.current;
+    cancelAnimationFrame(state.frame);
+    clearTimeout(state.resume);
+    state.frame = 0;
+    el.dataset.held = "";
+    state.resume = window.setTimeout(() => delete el.dataset.held, wait);
+  }, []);
+
+  // Slides the row by a distance, slowing down towards the end.
+  const glide = useCallback((from: number, distance: number, time: number, setX: (x: number) => void) => {
+    const state = slide.current;
+    state.target = from + distance;
+    let start: number | undefined;
+    const draw = (now: number) => {
+      start ??= now;
+      const t = Math.min(1, (now - start) / time);
+      setX(from + distance * (1 - (1 - t) ** 4));
+      state.frame = t < 1 ? requestAnimationFrame(draw) : 0;
+    };
+    state.frame = requestAnimationFrame(draw);
+  }, []);
+
+  // Sideways swipes on a touchpad and finger drags on a touch screen move the
+  // row. Up and down still scrolls the page.
+  useEffect(() => {
+    const row = track.current!.parentElement!;
+    const position = () => rowPosition(track.current!, count, reverse);
+
+    const swipe = (e: WheelEvent) => {
+      const sideways = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+      if (!sideways || (!e.shiftKey && Math.abs(e.deltaX) <= Math.abs(e.deltaY))) return;
+      const { x, setX } = position();
+      if (!setX) return;
+      // also keeps the browser from going back a page
+      e.preventDefault();
+      hold(2500);
+      setX(x + sideways * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1));
+    };
+
+    let drag: { id: number; startX: number; lastX: number; time: number; speed: number; on: boolean } | null;
+    let dragged = false;
+
+    const press = (e: PointerEvent) => {
+      dragged = false;
+      if (e.pointerType === "mouse" || !e.isPrimary) return;
+      drag = { id: e.pointerId, startX: e.clientX, lastX: e.clientX, time: e.timeStamp, speed: 0, on: false };
+      // a finger on a gliding row stops it
+      if (slide.current.frame) hold(2500);
+    };
+    const pull = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.on) {
+        if (Math.abs(e.clientX - drag.startX) < 8) return;
+        // start from here, so the row doesn't jump
+        Object.assign(drag, { on: true, lastX: e.clientX, time: e.timeStamp });
+        dragged = true;
+        row.setPointerCapture(e.pointerId);
+      }
+      const { x, setX } = position();
+      if (!setX) return;
+      hold(2500);
+      const moved = drag.lastX - e.clientX;
+      setX(x + moved);
+      const passed = Math.max(1, e.timeStamp - drag.time);
+      drag.speed = drag.speed * 0.4 + (moved / passed) * 0.6;
+      Object.assign(drag, { lastX: e.clientX, time: e.timeStamp });
+    };
+    const release = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { on, speed, time } = drag;
+      drag = null;
+      const { x, setX } = position();
+      // a flick carries on; resting the finger before letting go doesn't
+      if (!on || !setX || e.timeStamp - time > 80 || Math.abs(speed) < 0.15) return;
+      hold(3000);
+      glide(x, Math.max(-700, Math.min(700, speed * 260)), 900, setX);
+    };
+    // letting go after a drag must not open the project under the finger
+    const click = (e: MouseEvent) => {
+      if (!dragged) return;
+      dragged = false;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+
+    // React's own wheel events can't be prevented, so that one is added by hand.
+    const listening = new AbortController();
+    const { signal } = listening;
+    row.addEventListener("wheel", swipe, { passive: false, signal });
+    row.addEventListener("pointerdown", press, { signal });
+    row.addEventListener("pointermove", pull, { signal });
+    row.addEventListener("pointerup", release, { signal });
+    row.addEventListener("pointercancel", release, { signal });
+    row.addEventListener("click", click, { capture: true, signal });
+    return () => listening.abort();
+  }, [count, reverse, hold, glide]);
+
+  // Lines the next or previous card up with the title.
+  const move = (step: 1 | -1) => {
+    const el = track.current!;
+    const row = el.parentElement!;
+    const { pitch, loop, x: from, setX } = rowPosition(el, count, reverse);
+    if (!setX) {
+      row.scrollBy({ left: step * pitch, behavior: "instant" });
+      return;
+    }
+
+    const state = slide.current;
+    const gutter = parseFloat(getComputedStyle(row.parentElement!.previousElementSibling!).paddingLeft);
+    // a slide still running is measured from its target instead
+    const index = ((state.frame ? state.target : from) + gutter) / pitch;
+    const near = Math.round(index);
+    const aligned = Math.abs(index - near) < 0.02;
+    const next = aligned ? near + step : step > 0 ? Math.ceil(index) : Math.floor(index);
+    state.target = next * pitch - gutter;
+    hold(6000);
+
+    // the shorter way round, in case the row looped since the last press
+    const distance = state.target - from - Math.round((state.target - from) / loop) * loop;
+    glide(from, distance, 600, setX);
+  };
+
   return (
     <div>
       <h3 className="mb-4 px-(--gutter) font-display text-[1.375rem] leading-tight font-bold tracking-tight">
         {title}
       </h3>
-      {/* Tabbing brings each card fully into view; the row resets once focus leaves. */}
-      <div
-        className="marquee"
-        data-slide
-        onFocus={(e) => {
-          if (e.target.matches(":focus-visible")) {
-            e.target.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
-          }
-        }}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.scrollLeft = 0;
-        }}
-      >
+      <div className="relative">
+        {/* At the edges of the row, level with the middle of the pictures. */}
+        {([-1, 1] as const).map((step) => (
+          <button
+            key={step}
+            type="button"
+            onClick={() => move(step)}
+            aria-label={`${step < 0 ? "Previous" : "Next"} project in ${title}`}
+            className={`absolute top-[5.3125rem] z-10 grid size-11 -translate-y-1/2 cursor-pointer place-items-center glass rounded-full text-black focus-visible:outline-orange sm:top-[7.1875rem] lg:size-12 ${
+              step < 0
+                ? "left-2 lg:left-[calc(var(--gutter)-1.5rem)]"
+                : "right-2 lg:right-[calc(var(--gutter)-1.5rem)]"
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden
+              className={`size-5 ${step < 0 ? "-translate-x-px rotate-180" : "translate-x-px"}`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </button>
+        ))}
+        {/* Tabbing brings each card fully into view; the row resets once focus leaves. */}
         <div
-          className="marquee-track"
-          data-reverse={reverse || undefined}
-          style={{ "--copies": copies, "--seconds": `${projects.length * 9}s` } as React.CSSProperties}
+          className="marquee"
+          data-slide
+          onFocus={(e) => {
+            if (e.target.matches(":focus-visible")) {
+              e.target.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
+            }
+          }}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.scrollLeft = 0;
+          }}
         >
-          {Array.from({ length: copies }, (_, i) => (
-            <Cards key={i} projects={projects} copy={i > 0} />
-          ))}
+          <div
+            ref={track}
+            className="marquee-track"
+            data-reverse={reverse || undefined}
+            style={{ "--copies": copies, "--seconds": `${projects.length * 9}s` } as React.CSSProperties}
+          >
+            {Array.from({ length: copies }, (_, i) => (
+              <Cards key={i} projects={projects} copy={i > 0} />
+            ))}
+          </div>
         </div>
       </div>
     </div>
